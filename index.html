@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Filter Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(90deg, #3498db, #2c3e50);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            padding: 25px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #eaeaea;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .filter-btn.active {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        #all-btn {
+            background: #2c3e50;
+            color: white;
+        }
+
+        #red-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        #green-btn {
+            background: #2ecc71;
+            color: white;
+        }
+
+        #blue-btn {
+            background: #3498db;
+            color: white;
+        }
+
+        .dropdown-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        #color-dropdown {
+            padding: 10px 15px;
+            border-radius: 50px;
+            border: 2px solid #3498db;
+            background: white;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .main-color {
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+
+        .color-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .color-hex {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            font-family: monospace;
+        }
+
+        .thumbnails {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 25px;
+            gap: 20px;
+            background: #f8f9fa;
+        }
+
+        .color-thumb {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .color-thumb:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .color-thumb.active {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 4px white, 0 0 0 6px #3498db;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 200px;
+            }
+
+            .color-thumb {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Color Filter Gallery</h1>
+        </header>
+
+        <div class="controls">
+            <button id="all-btn" class="filter-btn active">All Colors</button>
+            <button id="red-btn" class="filter-btn">Red Colors</button>
+            <button id="green-btn" class="filter-btn">Green Colors</button>
+            <button id="blue-btn" class="filter-btn">Blue Colors</button>
+
+            <div class="dropdown-container">
+                <label for="color-dropdown">Filter by:</label>
+                <select id="color-dropdown">
+                    <option value="all">All Colors</option>
+                    <option value="red">Red Colors</option>
+                    <option value="green">Green Colors</option>
+                    <option value="blue">Blue Colors</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="main-color" id="main-color" style="background-color: #C0392B;">
+
+        </div>
+
+        <div class="thumbnails" id="thumbnails">
+        </div>
+
+        <footer>
+            <p>Created by Saurabh Pankaj</p>
+        </footer>
+    </div>
+
+    <script>
+        const colors = [
+            { id: 1, name: "Deep Red", hex: "#C0392B", category: "red" },
+            { id: 2, name: "Bright Red", hex: "#E74C3C", category: "red" },
+            { id: 3, name: "Forest Green", hex: "#27AE60", category: "green" },
+            { id: 4, name: "Lime Green", hex: "#2ECC71", category: "green" },
+            { id: 5, name: "Navy Blue", hex: "#2980B9", category: "blue" },
+            { id: 6, name: "Sky Blue", hex: "#3498DB", category: "blue" },
+            { id: 7, name: "Ruby Red", hex: "#A93226", category: "red" },
+            { id: 8, name: "Emerald Green", hex: "#229954", category: "green" },
+            { id: 9, name: "Royal Blue", hex: "#2E86C1", category: "blue" },
+            { id: 10, name: "Crimson", hex: "#CB4335", category: "red" },
+            { id: 11, name: "Jade Green", hex: "#1D8348", category: "green" },
+            { id: 12, name: "Sapphire Blue", hex: "#2874A6", category: "blue" }
+        ];
+
+        const mainColorElement = document.getElementById('main-color');
+        const colorNameElement = document.querySelector('.color-name');
+        const colorHexElement = document.querySelector('.color-hex');
+        const thumbnailsContainer = document.getElementById('thumbnails');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const dropdown = document.getElementById('color-dropdown');
+
+        let currentColor = colors[0];
+
+        function createThumbnails(filterCategory = 'all') {
+            thumbnailsContainer.innerHTML = '';
+
+            const filteredColors = filterCategory === 'all'
+                ? colors
+                : colors.filter(color => color.category === filterCategory);
+
+            filteredColors.forEach(color => {
+                const thumb = document.createElement('div');
+                thumb.className = 'color-thumb';
+                if (color.id === currentColor.id) {
+                    thumb.classList.add('active');
+                }
+
+                thumb.style.backgroundColor = color.hex;
+                thumb.textContent = color.name;
+                thumb.setAttribute('data-id', color.id);
+
+                thumb.addEventListener('click', () => {
+                    currentColor = color;
+                    updateMainColor(color);
+
+                    document.querySelectorAll('.color-thumb').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    thumb.classList.add('active');
+                });
+
+                thumbnailsContainer.appendChild(thumb);
+            });
+        }
+
+        function updateMainColor(color) {
+            mainColorElement.style.backgroundColor = color.hex;
+
+        }
+
+        function filterColors(category) {
+            createThumbnails(category);
+
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            if (category === 'all') {
+                document.getElementById('all-btn').classList.add('active');
+            } else if (category === 'red') {
+                document.getElementById('red-btn').classList.add('active');
+            } else if (category === 'green') {
+                document.getElementById('green-btn').classList.add('active');
+            } else if (category === 'blue') {
+                document.getElementById('blue-btn').classList.add('active');
+            }
+
+            dropdown.value = category;
+
+            const filteredColors = category === 'all'
+                ? colors
+                : colors.filter(color => color.category === category);
+
+            if (filteredColors.length > 0) {
+                currentColor = filteredColors[0];
+                updateMainColor(currentColor);
+
+                setTimeout(() => {
+                    document.querySelectorAll('.color-thumb').forEach(thumb => {
+                        thumb.classList.remove('active');
+                        if (parseInt(thumb.getAttribute('data-id')) === currentColor.id) {
+                            thumb.classList.add('active');
+                        }
+                    });
+                }, 10);
+            }
+        }
+
+        document.getElementById('all-btn').addEventListener('click', () => filterColors('all'));
+        document.getElementById('red-btn').addEventListener('click', () => filterColors('red'));
+        document.getElementById('green-btn').addEventListener('click', () => filterColors('green'));
+        document.getElementById('blue-btn').addEventListener('click', () => filterColors('blue'));
+
+        dropdown.addEventListener('change', () => {
+            filterColors(dropdown.value);
+        });
+
+        createThumbnails();
+    </script>
+</body>
+
+</html>

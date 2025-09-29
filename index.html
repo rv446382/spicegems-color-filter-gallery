@@ -5,247 +5,314 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Color Filter Gallery</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 1000px;
-            width: 100%;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-        }
-
-        header {
-            background: linear-gradient(90deg, #3498db, #2c3e50);
-            color: white;
-            padding: 25px;
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
-
-        .controls {
-            display: flex;
-            justify-content: center;
-            padding: 25px;
-            background: #f8f9fa;
-            border-bottom: 1px solid #eaeaea;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .filter-btn {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .filter-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .filter-btn.active {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        #all-btn {
-            background: #2c3e50;
-            color: white;
-        }
-
-        #red-btn {
-            background: #e74c3c;
-            color: white;
-        }
-
-        #green-btn {
-            background: #2ecc71;
-            color: white;
-        }
-
-        #blue-btn {
-            background: #3498db;
-            color: white;
-        }
-
-        .dropdown-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 10px;
-            width: 100%;
-            justify-content: center;
-        }
-
-        label {
-            font-weight: 600;
-            color: #2c3e50;
-        }
-
-        #color-dropdown {
-            padding: 10px 15px;
-            border-radius: 50px;
-            border: 2px solid #3498db;
-            background: white;
-            font-size: 1rem;
-            font-weight: 600;
-            color: #2c3e50;
-            cursor: pointer;
-            outline: none;
-        }
-
-        .main-color {
-            height: 300px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: background-color 0.5s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-
-
-        .color-name {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 5px;
-            color: #2c3e50;
-        }
-
-        .color-hex {
-            font-size: 1.2rem;
-            color: #7f8c8d;
-            font-family: monospace;
-        }
-
-        .thumbnails {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            padding: 25px;
-            gap: 20px;
-            background: #f8f9fa;
-        }
-
-        .color-thumb {
-            width: 100px;
-            height: 100px;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-weight: 600;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
-        }
-
-        .color-thumb:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        .color-thumb.active {
-            transform: scale(1.1);
-            box-shadow: 0 0 0 4px white, 0 0 0 6px #3498db;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #2c3e50;
-            color: white;
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
-            .controls {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .filter-btn {
-                width: 200px;
-            }
-
-            .color-thumb {
-                width: 80px;
-                height: 80px;
-            }
-        }
-    </style>
 </head>
 
 <body>
-    <div class="container">
-        <header>
-            <h1>Color Filter Gallery</h1>
-        </header>
-
-        <div class="controls">
-            <button id="all-btn" class="filter-btn active">All Colors</button>
-            <button id="red-btn" class="filter-btn">Red Colors</button>
-            <button id="green-btn" class="filter-btn">Green Colors</button>
-            <button id="blue-btn" class="filter-btn">Blue Colors</button>
-
-            <div class="dropdown-container">
-                <label for="color-dropdown">Filter by:</label>
-                <select id="color-dropdown">
-                    <option value="all">All Colors</option>
-                    <option value="red">Red Colors</option>
-                    <option value="green">Green Colors</option>
-                    <option value="blue">Blue Colors</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="main-color" id="main-color" style="background-color: #C0392B;">
-
-        </div>
-
-        <div class="thumbnails" id="thumbnails">
-        </div>
-
-        <footer>
-            <p>Created by Saurabh Pankaj</p>
-        </footer>
-    </div>
-
     <script>
+        // Create and append the CSS styles
+        const style = document.createElement('style');
+        style.textContent = `
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            body {
+                background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+            }
+
+            .container {
+                max-width: 1000px;
+                width: 100%;
+                background: white;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                overflow: hidden;
+            }
+
+            header {
+                background: linear-gradient(90deg, #3498db, #2c3e50);
+                color: white;
+                padding: 25px;
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+                margin-bottom: 10px;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+                opacity: 0.9;
+            }
+
+            .controls {
+                display: flex;
+                justify-content: center;
+                padding: 25px;
+                background: #f8f9fa;
+                border-bottom: 1px solid #eaeaea;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .filter-btn {
+                padding: 12px 25px;
+                border: none;
+                border-radius: 50px;
+                font-size: 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+
+            .filter-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+            }
+
+            .filter-btn.active {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+            }
+
+            #all-btn {
+                background: #2c3e50;
+                color: white;
+            }
+
+            #red-btn {
+                background: #e74c3c;
+                color: white;
+            }
+
+            #green-btn {
+                background: #2ecc71;
+                color: white;
+            }
+
+            #blue-btn {
+                background: #3498db;
+                color: white;
+            }
+
+            .dropdown-container {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-top: 10px;
+                width: 100%;
+                justify-content: center;
+            }
+
+            label {
+                font-weight: 600;
+                color: #2c3e50;
+            }
+
+            #color-dropdown {
+                padding: 10px 15px;
+                border-radius: 50px;
+                border: 2px solid #3498db;
+                background: white;
+                font-size: 1rem;
+                font-weight: 600;
+                color: #2c3e50;
+                cursor: pointer;
+                outline: none;
+            }
+
+            .main-color {
+                height: 300px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                transition: background-color 0.5s ease;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .color-name {
+                font-size: 2rem;
+                font-weight: 700;
+                margin-bottom: 5px;
+                color: #2c3e50;
+            }
+
+            .color-hex {
+                font-size: 1.2rem;
+                color: #7f8c8d;
+                font-family: monospace;
+            }
+
+            .thumbnails {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 25px;
+                gap: 20px;
+                background: #f8f9fa;
+            }
+
+            .color-thumb {
+                width: 100px;
+                height: 100px;
+                border-radius: 10px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: white;
+                font-weight: 600;
+                text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            }
+
+            .color-thumb:hover {
+                transform: scale(1.05);
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            }
+
+            .color-thumb.active {
+                transform: scale(1.1);
+                box-shadow: 0 0 0 4px white, 0 0 0 6px #3498db;
+            }
+
+            footer {
+                text-align: center;
+                padding: 20px;
+                background: #2c3e50;
+                color: white;
+                font-size: 0.9rem;
+            }
+
+            @media (max-width: 768px) {
+                .controls {
+                    flex-direction: column;
+                    align-items: center;
+                }
+
+                .filter-btn {
+                    width: 200px;
+                }
+
+                .color-thumb {
+                    width: 80px;
+                    height: 80px;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        const container = document.createElement('div');
+        container.className = 'container';
+        document.body.appendChild(container);
+
+        const header = document.createElement('header');
+        const h1 = document.createElement('h1');
+        h1.textContent = 'Color Filter Gallery';
+        header.appendChild(h1);
+        container.appendChild(header);
+
+        const controls = document.createElement('div');
+        controls.className = 'controls';
+        container.appendChild(controls);
+
+        const allBtn = document.createElement('button');
+        allBtn.id = 'all-btn';
+        allBtn.className = 'filter-btn active';
+        allBtn.textContent = 'All Colors';
+        controls.appendChild(allBtn);
+
+        const redBtn = document.createElement('button');
+        redBtn.id = 'red-btn';
+        redBtn.className = 'filter-btn';
+        redBtn.textContent = 'Red Colors';
+        controls.appendChild(redBtn);
+
+        const greenBtn = document.createElement('button');
+        greenBtn.id = 'green-btn';
+        greenBtn.className = 'filter-btn';
+        greenBtn.textContent = 'Green Colors';
+        controls.appendChild(greenBtn);
+
+        const blueBtn = document.createElement('button');
+        blueBtn.id = 'blue-btn';
+        blueBtn.className = 'filter-btn';
+        blueBtn.textContent = 'Blue Colors';
+        controls.appendChild(blueBtn);
+
+        const dropdownContainer = document.createElement('div');
+        dropdownContainer.className = 'dropdown-container';
+        controls.appendChild(dropdownContainer);
+
+        const label = document.createElement('label');
+        label.textContent = 'Filter by:';
+        label.htmlFor = 'color-dropdown';
+        dropdownContainer.appendChild(label);
+
+        const dropdown = document.createElement('select');
+        dropdown.id = 'color-dropdown';
+        dropdownContainer.appendChild(dropdown);
+
+        const allOption = document.createElement('option');
+        allOption.value = 'all';
+        allOption.textContent = 'All Colors';
+        dropdown.appendChild(allOption);
+
+        const redOption = document.createElement('option');
+        redOption.value = 'red';
+        redOption.textContent = 'Red Colors';
+        dropdown.appendChild(redOption);
+
+        const greenOption = document.createElement('option');
+        greenOption.value = 'green';
+        greenOption.textContent = 'Green Colors';
+        dropdown.appendChild(greenOption);
+
+        const blueOption = document.createElement('option');
+        blueOption.value = 'blue';
+        blueOption.textContent = 'Blue Colors';
+        dropdown.appendChild(blueOption);
+
+        const mainColor = document.createElement('div');
+        mainColor.id = 'main-color';
+        mainColor.className = 'main-color';
+        mainColor.style.backgroundColor = '#C0392B';
+        container.appendChild(mainColor);
+
+        const colorInfo = document.createElement('div');
+        colorInfo.className = 'color-info';
+        mainColor.appendChild(colorInfo);
+
+        const colorName = document.createElement('div');
+        colorInfo.appendChild(colorName);
+
+        const colorHex = document.createElement('div');
+        colorHex.className = 'color-hex';
+        colorInfo.appendChild(colorHex);
+
+        const thumbnails = document.createElement('div');
+        thumbnails.id = 'thumbnails';
+        thumbnails.className = 'thumbnails';
+        container.appendChild(thumbnails);
+
+        const footer = document.createElement('footer');
+        const footerText = document.createElement('p');
+        footerText.textContent = 'Created by Saurabh Pankaj';
+        footer.appendChild(footerText);
+        container.appendChild(footer);
+
         const colors = [
             { id: 1, name: "Deep Red", hex: "#C0392B", category: "red" },
             { id: 2, name: "Bright Red", hex: "#E74C3C", category: "red" },
@@ -261,17 +328,10 @@
             { id: 12, name: "Sapphire Blue", hex: "#2874A6", category: "blue" }
         ];
 
-        const mainColorElement = document.getElementById('main-color');
-        const colorNameElement = document.querySelector('.color-name');
-        const colorHexElement = document.querySelector('.color-hex');
-        const thumbnailsContainer = document.getElementById('thumbnails');
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        const dropdown = document.getElementById('color-dropdown');
-
         let currentColor = colors[0];
 
         function createThumbnails(filterCategory = 'all') {
-            thumbnailsContainer.innerHTML = '';
+            thumbnails.innerHTML = '';
 
             const filteredColors = filterCategory === 'all'
                 ? colors
@@ -285,7 +345,6 @@
                 }
 
                 thumb.style.backgroundColor = color.hex;
-                thumb.textContent = color.name;
                 thumb.setAttribute('data-id', color.id);
 
                 thumb.addEventListener('click', () => {
@@ -298,19 +357,19 @@
                     thumb.classList.add('active');
                 });
 
-                thumbnailsContainer.appendChild(thumb);
+                thumbnails.appendChild(thumb);
             });
         }
 
         function updateMainColor(color) {
-            mainColorElement.style.backgroundColor = color.hex;
+            mainColor.style.backgroundColor = color.hex;
 
         }
 
         function filterColors(category) {
             createThumbnails(category);
 
-            filterButtons.forEach(btn => {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.classList.remove('active');
             });
 
